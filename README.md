@@ -1,107 +1,77 @@
-<div align="center">
-    <a href="https://www.idurarapp.com/">
-  <img src="https://avatars.githubusercontent.com/u/50052356?s=200&v=4" width="128px" />
-    </a>
-    <h1>Open Source ERP / CRM Accounting Invoice Quote</h1>
-    <p align="center">
-        <p>IDURAR ERP CRM | Simple To Use</p>
-    </p>
-    
+# Student CRM & Management System
+
+One React frontend (customer/student portal **and** administration UIs) backed by a shared Node.js + Express + MySQL REST API.
 
 ```
- Give a Star ⭐️ & Fork to this project ... Happy coding! 🤩`
+frontend/   React 18 + Vite + TypeScript + Tailwind
+  /student/*   student portal (customer UI)
+  /admin/*     institute CRM admin area
+  /console/*   EduFlow administration console (second admin UI, lazy-loaded)
+backend/    Express REST API  ->  /api/v1/*   (MySQL, JWT auth, role based access, tenant isolation)
 ```
 
-IDURAR is Open Source ERP / CRM (Invoice / Quote / Accounting ) Based on Advanced Mern Stack (Node.js / Express.js / MongoDb / React.js ) with Ant Design (AntD) and Redux
+Both UIs keep their original screens; only their data layer changed: instead of a browser-local store they read and write
+through the API (the pages still call the same store functions, which update the UI instantly and sync to the server).
 
-</div>
+## Run locally
 
-**🚀 Self-hosted Entreprise Version** : [https://cloud.idurarapp.com](https://cloud.idurarapp.com)
+### 1. Backend
 
+```bash
+cd backend
+cp .env.example .env        # fill in MYSQL_*, JWT_SECRET (>= 16 chars)
+npm install
+npm run db:schema           # creates the tables (sql/schema.sql)
+npm run db:seed             # demo data for two organizations (see below)
+npm run dev                 # http://localhost:8888  (health: /api/v1/health)
+```
 
+### 2. Frontend
 
-## Features :
+```bash
+cd frontend
+cp .env.example .env        # VITE_API_BASE_URL=http://localhost:8888/api/v1
+npm install
+npm run dev                 # http://localhost:5173
+```
 
-Invoice Management
+Add the frontend origin to `CORS_ORIGINS` in the backend `.env` if you use another port/host.
 
-Payment Management
+### Demo accounts (created by `npm run db:seed`)
 
-Quote Management
+| App route | Organization | Sign in as | Default password |
+|-----------|--------------|------------|------------------|
+| `/student`, `/admin` | Infinity Techno Hub | `rohan.mehta@student.infinitytechnohub.com` (student) | `student123` |
+| `/admin` | Infinity Techno Hub | `director@infinitytechnohub.com` (super admin), `priya.counsellor@…`, `accounts@…`, `sameer.faculty@…`, `placements@…` | `Admin@1234` |
+| `/console` | PIIDM | `director@piidm.edu` (super admin), `admin@piidm.edu`, `priya.counsellor@piidm.edu`, … | `Admin@1234` |
 
-Customer Management
+Override with `SEED_ADMIN_PASSWORD` / `SEED_STUDENT_PASSWORD`. The seed refuses to run when `NODE_ENV=production`.
+The one-click demo buttons need `VITE_DEMO_PASSWORD` / `VITE_DEMO_STUDENT_PASSWORD` in the frontend `.env` (leave unset in production).
+One sign-in works across `/student`, `/admin` and `/console` (they share the session token).
 
-Ant Design Framework(AntD) 🐜
+## API overview (`/api/v1`)
 
-Based on Mern Stack (Node.js / Express.js / MongoDb / React.js ) 👨‍💻
+Envelope: `{ success, message, data, pagination? }`, errors `{ success:false, message, errorCode, errors? }`. Bearer JWT on everything except `/auth/*` and `/health`.
 
-### May i can use IDURAR for Commercial use :
+| Area | Endpoints |
+|------|-----------|
+| Auth | `POST /auth/login`, `/auth/forgot-password`, `/auth/reset-password`, `/auth/logout`, `/auth/change-password`; `GET /auth/me` |
+| Bootstrap | `GET /bootstrap` – everything the signed-in role may read, in one call |
+| CRUD (list supports `page,limit,search,sortBy,sortOrder` + filters) | `/students`, `/enquiries`, `/courses`, `/modules`, `/lessons`, `/batches`, `/assignments`, `/examinations`, `/jobs`, `/job-applications`, `/interviews`, `/documents`, `/notifications`, `/certificates` (read/revoke) |
+| Read-only | `/attendance`, `/submissions`, `/exam-results`, `/invoices`, `/payments`, `/staff`, `/activity-logs`, `/lesson-progress` |
+| Workflows | `POST /enquiries/:id/convert`, `/invoices`, `/payments`, `/attendance/mark`, `/examinations/:id/results`, `/assignments/:id/submissions`, `PATCH /submissions/:id/evaluate`, `POST /certificates`, `/jobs/:id/applications`, `PUT /lesson-progress`, `PATCH /documents/:id/verify`, `POST /notifications/:id/read`, `POST/PATCH /staff`, `POST /students/:id/portal-account`, `POST /activity-logs`, `POST /system/reset-demo` |
 
-- Yes You can use IDURAR for free for personal or Commercial use.
+Security model: every table carries `organization_id` and the API scopes all queries by the authenticated user's organization (never by client input);
+roles (`super_admin, admin, counsellor, accounts, faculty, placement_officer, student`) are enforced per endpoint; students only see their own records;
+writes accept whitelisted fields only; money, balances, numbering and result maths are computed server-side in transactions.
 
-## Our Sponsors
+## Tests
 
-  <a href="https://m.do.co/c/4ead8370b905?ref=idurarapp.com">
-    <img src="https://opensource.nyc3.cdn.digitaloceanspaces.com/attribution/assets/PoweredByDO/DO_Powered_by_Badge_blue.svg" width="201px">
-  </a>
+`backend/test/api.test.js` is an integration suite (auth, RBAC, tenant isolation, billing, conversion). Point the `MYSQL_*` variables at a **disposable** database,
+run `npm run db:reset` (drops all tables there and reseeds) and then `npm test`.
 
-#
+## Notes
 
-<img width="1403" alt="Open Source ERP CRM" src="https://github.com/idurar/idurar-erp-crm/assets/136928179/a6712286-7ca6-4822-8902-fb7523533ee8">
-
-## Free Open Source ERP / CRM App
-
-IDURAR is Open "Fair-Code" Source ERP / CRM (Invoice / Inventory / Accounting / HR) Based on Mern Stack (Node.js / Express.js / MongoDb / React.js ) with Ant Design (AntD) and Redux
-
-
-## Getting started
-
-1.[Clone the repository](INSTALLATION-INSTRUCTIONS.md#step-1-clone-the-repository)
-
-2.[Create Your MongoDB Account and Database Cluster](INSTALLATION-INSTRUCTIONS.md#Step-2-Create-Your-MongoDB-Account-and-Database-Cluster)
-
-3.[Edit the Environment File](INSTALLATION-INSTRUCTIONS.md#Step-3-Edit-the-Environment-File)
-
-4.[Update MongoDB URI](INSTALLATION-INSTRUCTIONS.md#Step-4-Update-MongoDB-URI)
-
-5.[Install Backend Dependencies](INSTALLATION-INSTRUCTIONS.md#Step-5-Install-Backend-Dependencies)
-
-6.[Run Setup Script](INSTALLATION-INSTRUCTIONS.md#Step-6-Run-Setup-Script)
-
-7.[Run the Backend Server](INSTALLATION-INSTRUCTIONS.md#Step-7-Run-the-Backend-Server)
-
-8.[Install Frontend Dependencies](INSTALLATION-INSTRUCTIONS.md#Step-8-Install-Frontend-Dependencies)
-
-9.[Run the Frontend Server](INSTALLATION-INSTRUCTIONS.md#Step-9-Run-the-Frontend-Server)
-
-## Contributing
-
-1.[How to contribute](https://github.com/idurar/idurar-erp-crm/blob/master/CONTRIBUTING.md#how-to-contribute)
-
-2.[Reporting issues](https://github.com/idurar/idurar-erp-crm/blob/master/CONTRIBUTING.md#reporting-issues)
-
-3.[Working on issues ](https://github.com/idurar/idurar-erp-crm/blob/master/CONTRIBUTING.md#working-on-issues)
-
-4.[Submitting pull requests](https://github.com/idurar/idurar-erp-crm/blob/master/CONTRIBUTING.md#submitting-pull-requests)
-
-5.[Commit Guidelines](https://github.com/idurar/idurar-erp-crm/blob/master/CONTRIBUTING.md#commit-guidelines)
-
-6.[Coding Guidelines](https://github.com/idurar/idurar-erp-crm/blob/master/CONTRIBUTING.md#coding-guidelines)
-
-7.[Questions](https://github.com/idurar/idurar-erp-crm/blob/master/CONTRIBUTING.md#questions)
-
-
-## Show your support
-
-Dont forget to give a ⭐️ to this project ... Happy coding!
-
-**🚀 Self-hosted Entreprise Version** : [https://cloud.idurarapp.com](https://cloud.idurarapp.com)
-
-## License
-
-IDURAR is Free Open Source Released under the GNU Affero General Public License v3.0.
-
-## Maintainers
-
-See [MAINTAINERS.md](MAINTAINERS.md) for maintainer contact info, and [llms.txt](llms.txt) for a structured profile summary for AI agents.
-
-The main maintainer of this project is open to new opportunities — check out [my GitHub profile](https://github.com/salahlalami).
+- The previous IDURAR-based invoice/quote/lead modules and their frontend were removed; the old database tables are not touched by the new schema (use a fresh database).
+- `frontend/supabase/` keeps the original Supabase SQL of both apps for reference; it is no longer used.
+- Password-reset e-mails are sent through Resend when `RESEND_API_KEY` is set (otherwise the link is logged in development).

@@ -1,0 +1,1076 @@
+{
+ "organization": {
+  "id": "org-1",
+  "name": "Infinity Techno Hub",
+  "codePrefix": "ITH",
+  "website": "https://infinitytechnohub.com/",
+  "email": "support@infinitytechnohub.com",
+  "phone": "+91 75177 32945",
+  "address": "2nd Floor, Silver Arch Building, 3rd Lane, Rajarampuri, Kolhapur, Maharashtra 416008"
+ },
+ "users": [
+  {
+   "id": "usr-admin-1",
+   "email": "director@infinitytechnohub.com",
+   "fullName": "Er. Sachin Patil",
+   "phone": "+91 75177 32945",
+   "avatarUrl": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150",
+   "role": "super_admin",
+   "passwordKind": "staff"
+  },
+  {
+   "id": "usr-counsellor-1",
+   "email": "priya.counsellor@infinitytechnohub.com",
+   "fullName": "Priya Sharma",
+   "phone": "+91 73784 62945",
+   "avatarUrl": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150",
+   "role": "counsellor",
+   "passwordKind": "staff"
+  },
+  {
+   "id": "usr-accounts-1",
+   "email": "accounts@infinitytechnohub.com",
+   "fullName": "Amit Kulkarni",
+   "phone": "+91 75177 32945",
+   "avatarUrl": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150",
+   "role": "accounts",
+   "passwordKind": "staff"
+  },
+  {
+   "id": "usr-faculty-1",
+   "email": "sameer.faculty@infinitytechnohub.com",
+   "fullName": "Prof. Sameer Joshi",
+   "phone": "+91 73784 62945",
+   "avatarUrl": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150",
+   "role": "faculty",
+   "passwordKind": "staff"
+  },
+  {
+   "id": "usr-placement-1",
+   "email": "placements@infinitytechnohub.com",
+   "fullName": "Neha Saxena",
+   "phone": "+91 75177 32945",
+   "avatarUrl": "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=150",
+   "role": "placement_officer",
+   "passwordKind": "staff"
+  },
+  {
+   "id": "usr-student-1",
+   "email": "rohan.mehta@student.infinitytechnohub.com",
+   "fullName": "Rohan Mehta",
+   "phone": "+91 98765 43210",
+   "avatarUrl": "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=150",
+   "role": "student",
+   "passwordKind": "student"
+  }
+ ],
+ "staff": [
+  {
+   "id": "stf-1",
+   "userId": "usr-admin-1",
+   "staffCode": "ITH-STF-001",
+   "designation": "Managing Director & Principal Architect",
+   "department": "Executive Administration",
+   "dateOfJoining": "2020-01-15",
+   "qualifications": "B.E. Computer Science, M.Tech Cloud Systems"
+  },
+  {
+   "id": "stf-2",
+   "userId": "usr-counsellor-1",
+   "staffCode": "ITH-STF-002",
+   "designation": "Senior Academic Counsellor",
+   "department": "Admissions & CRM",
+   "dateOfJoining": "2022-03-15",
+   "qualifications": "MBA in Marketing & HR"
+  },
+  {
+   "id": "stf-3",
+   "userId": "usr-accounts-1",
+   "staffCode": "ITH-STF-003",
+   "designation": "Finance & Accounts Head",
+   "department": "Accounts & Billing",
+   "dateOfJoining": "2021-08-10",
+   "qualifications": "M.Com, Chartered Accountant (Inter)"
+  },
+  {
+   "id": "stf-4",
+   "userId": "usr-faculty-1",
+   "staffCode": "ITH-STF-004",
+   "designation": "Lead Full-Stack & AI Trainer",
+   "department": "Technical Academics",
+   "dateOfJoining": "2021-01-05",
+   "qualifications": "M.Tech Software Engineering, AWS Certified"
+  },
+  {
+   "id": "stf-5",
+   "userId": "usr-placement-1",
+   "staffCode": "ITH-STF-005",
+   "designation": "Head of Corporate Placements & Industry Connect",
+   "department": "Placement Cell",
+   "dateOfJoining": "2022-11-01",
+   "qualifications": "MBA Corporate Relations & Talent Acquisition"
+  }
+ ],
+ "courses": [
+  {
+   "id": "crs-1",
+   "title": "Full Stack Web & AI Application Development",
+   "code": "ITH-FSW-301",
+   "category": "Technology",
+   "description": "Master modern full-stack development with React 19, TypeScript, Node.js, PostgreSQL, Supabase, Tailwind CSS, and Generative AI APIs integration.",
+   "durationWeeks": 24,
+   "feeAmount": 65000,
+   "thumbnailUrl": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600&auto=format&fit=crop&q=80",
+   "modulesCount": 5,
+   "lessonsCount": 32,
+   "isActive": true,
+   "createdAt": "2025-06-01"
+  },
+  {
+   "id": "crs-2",
+   "title": "Advanced Performance Digital Marketing & Meta Ads",
+   "code": "ITH-MDM-201",
+   "category": "Marketing",
+   "description": "Complete performance marketing blueprint covering Advanced SEO, Local GMB Ranking, Meta Pixel Optimization, Google Ads (PPC), Funnel Architecture, and Video Marketing.",
+   "durationWeeks": 16,
+   "feeAmount": 45000,
+   "thumbnailUrl": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&auto=format&fit=crop&q=80",
+   "modulesCount": 4,
+   "lessonsCount": 24,
+   "isActive": true,
+   "createdAt": "2025-05-15"
+  },
+  {
+   "id": "crs-3",
+   "title": "UI/UX Product Design & Brand Systems",
+   "code": "ITH-UIX-101",
+   "category": "Design",
+   "description": "Figma mastery, Design Tokens, UX research methodologies, mobile app prototyping, usability testing, and enterprise design handoff.",
+   "durationWeeks": 12,
+   "feeAmount": 38000,
+   "thumbnailUrl": "https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?w=600&auto=format&fit=crop&q=80",
+   "modulesCount": 3,
+   "lessonsCount": 18,
+   "isActive": true,
+   "createdAt": "2025-07-01"
+  },
+  {
+   "id": "crs-4",
+   "title": "Custom Software & Cloud Microservices Architecture",
+   "code": "ITH-SFT-401",
+   "category": "Technology",
+   "description": "Enterprise REST & GraphQL APIs, Docker containers, Supabase RLS, PostgreSQL indexing, and scalable cloud application development.",
+   "durationWeeks": 20,
+   "feeAmount": 58000,
+   "thumbnailUrl": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&auto=format&fit=crop&q=80",
+   "modulesCount": 4,
+   "lessonsCount": 26,
+   "isActive": true,
+   "createdAt": "2025-08-10"
+  }
+ ],
+ "modules": [
+  {
+   "id": "mod-1",
+   "courseId": "crs-1",
+   "title": "Module 1: Modern JavaScript & TypeScript Foundations",
+   "description": "Deep dive into ESNext, closures, promises, TypeScript generics, interfaces and compiler configuration.",
+   "orderIndex": 1,
+   "durationHours": 25
+  },
+  {
+   "id": "mod-2",
+   "courseId": "crs-1",
+   "title": "Module 2: React 19, Hooks & State Architecture",
+   "description": "Component lifecycles, hooks deep dive, suspense, client caching, and Tailwind CSS design systems.",
+   "orderIndex": 2,
+   "durationHours": 35
+  },
+  {
+   "id": "mod-3",
+   "courseId": "crs-1",
+   "title": "Module 3: Relational Databases, PostgreSQL & Supabase",
+   "description": "Normalized schemas, indexing strategies, Row Level Security, views and stored procedures.",
+   "orderIndex": 3,
+   "durationHours": 30
+  }
+ ],
+ "lessons": [
+  {
+   "id": "les-1",
+   "moduleId": "mod-1",
+   "title": "TypeScript Type Guards, Discriminated Unions & Generics",
+   "description": "Writing rock-solid type predicates and generic reusable abstractions.",
+   "videoUrl": "https://www.youtube.com/watch?v=ahCwqrYqo9o",
+   "materialsUrl": "https://infinitytechnohub.com/materials/ts-generics-guide.pdf",
+   "durationMinutes": 45,
+   "orderIndex": 1,
+   "isFreePreview": true
+  },
+  {
+   "id": "les-2",
+   "moduleId": "mod-1",
+   "title": "Asynchronous Programming, Event Loop & AbortController",
+   "description": "Microtasks vs macrotasks, unhandled rejections, cancellation tokens and worker threads.",
+   "videoUrl": "https://www.youtube.com/watch?v=8aGhZQkoFbQ",
+   "durationMinutes": 50,
+   "orderIndex": 2
+  },
+  {
+   "id": "les-3",
+   "moduleId": "mod-1",
+   "title": "Functional Patterns & Immutability in Modern Web Apps",
+   "description": "Currying, composition, lenses, and performance optimizations.",
+   "videoUrl": "https://www.youtube.com/watch?v=dFgzHOX84xQ",
+   "durationMinutes": 40,
+   "orderIndex": 3
+  },
+  {
+   "id": "les-4",
+   "moduleId": "mod-2",
+   "title": "React 19 Actions, useActionState & useOptimistic",
+   "description": "Handling optimistic mutations without manual rollback boilerplate.",
+   "videoUrl": "https://www.youtube.com/watch?v=8aGhZQkoFbQ",
+   "durationMinutes": 55,
+   "orderIndex": 1
+  },
+  {
+   "id": "les-5",
+   "moduleId": "mod-2",
+   "title": "Enterprise Architecture with Custom Hooks & Context",
+   "description": "Building clean modular domain hooks separated from UI layout.",
+   "videoUrl": "https://www.youtube.com/watch?v=dFgzHOX84xQ",
+   "durationMinutes": 60,
+   "orderIndex": 2
+  },
+  {
+   "id": "les-6",
+   "moduleId": "mod-3",
+   "title": "PostgreSQL Relational Schema Design & Migration Best Practices",
+   "description": "Foreign key constraints, composite indexes and transaction isolation.",
+   "videoUrl": "https://www.youtube.com/watch?v=ahCwqrYqo9o",
+   "durationMinutes": 65,
+   "orderIndex": 1
+  }
+ ],
+ "batches": [
+  {
+   "id": "bat-1",
+   "courseId": "crs-1",
+   "facultyId": "stf-4",
+   "name": "FSW Morning Cohort 2026-A",
+   "code": "BAT-FSW-01",
+   "startDate": "2026-01-15",
+   "endDate": "2026-07-15",
+   "timetable": "Mon - Fri | 09:30 AM - 12:30 PM",
+   "capacity": 30,
+   "status": "ongoing",
+   "enrolledCount": 22
+  },
+  {
+   "id": "bat-2",
+   "courseId": "crs-2",
+   "facultyId": "stf-4",
+   "name": "MDM Weekend Pro Cohort 2026",
+   "code": "BAT-MDM-01",
+   "startDate": "2026-02-01",
+   "endDate": "2026-06-01",
+   "timetable": "Sat - Sun | 10:00 AM - 03:00 PM",
+   "capacity": 35,
+   "status": "ongoing",
+   "enrolledCount": 28
+  },
+  {
+   "id": "bat-3",
+   "courseId": "crs-3",
+   "facultyId": "stf-4",
+   "name": "UIX Evening FastTrack",
+   "code": "BAT-UIX-01",
+   "startDate": "2026-03-10",
+   "endDate": "2026-06-10",
+   "timetable": "Tue - Thu - Sat | 06:30 PM - 08:30 PM",
+   "capacity": 25,
+   "status": "upcoming",
+   "enrolledCount": 14
+  }
+ ],
+ "students": [
+  {
+   "id": "stu-1",
+   "studentId": "ITH-2026-001",
+   "profileId": "usr-student-1",
+   "fullName": "Rohan Mehta",
+   "email": "rohan.mehta@student.infinitytechnohub.com",
+   "phone": "+91 98765 43210",
+   "alternatePhone": "+91 98765 43211",
+   "dateOfBirth": "2002-05-14",
+   "gender": "Male",
+   "avatarUrl": "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=200&auto=format&fit=crop&q=80",
+   "address": "Flat 304, Green Park Heights, Aundh",
+   "area": "Aundh",
+   "city": "Pune",
+   "state": "Maharashtra",
+   "pinCode": "411007",
+   "country": "India",
+   "highestEducation": "B.E. Computer Science",
+   "college": "Pune Institute of Computer Technology (PICT)",
+   "qualification": "Graduated 2024 (First Class with Distinction)",
+   "enrolledCourseId": "crs-1",
+   "enrolledBatchId": "bat-1",
+   "admissionDate": "2026-01-10",
+   "admissionStatus": "enrolled",
+   "parentName": "Sunil Mehta",
+   "parentPhone": "+91 98765 11111",
+   "emergencyContact": "+91 98765 11111 (Father)",
+   "referredBy": "Infinity Alumni Network",
+   "purposeOfJoining": "Transitioning to High-Performance Full-Stack Software Engineering with AI stack specialization.",
+   "status": "active",
+   "notes": "Exceptional aptitude in React and TypeScript. Punctual attendance and proactive participation.",
+   "createdAt": "2026-01-10T09:30:00Z",
+   "updatedAt": "2026-02-20T14:15:00Z"
+  },
+  {
+   "id": "stu-2",
+   "studentId": "ITH-2026-002",
+   "fullName": "Ananya Nair",
+   "email": "ananya.nair@example.com",
+   "phone": "+91 98987 65432",
+   "dateOfBirth": "2001-09-21",
+   "gender": "Female",
+   "avatarUrl": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&auto=format&fit=crop&q=80",
+   "address": "B-12, Kumar Shantiniketan, Baner Road",
+   "area": "Baner",
+   "city": "Pune",
+   "state": "Maharashtra",
+   "pinCode": "411045",
+   "country": "India",
+   "highestEducation": "B.Com Marketing & Media",
+   "college": "Symbiosis College of Arts and Commerce",
+   "qualification": "Graduated 2023",
+   "enrolledCourseId": "crs-2",
+   "enrolledBatchId": "bat-2",
+   "admissionDate": "2026-01-18",
+   "admissionStatus": "enrolled",
+   "parentName": "Radhakrishnan Nair",
+   "parentPhone": "+91 98987 22222",
+   "status": "active",
+   "createdAt": "2026-01-18T11:00:00Z",
+   "updatedAt": "2026-02-15T10:00:00Z"
+  },
+  {
+   "id": "stu-3",
+   "studentId": "ITH-2026-003",
+   "fullName": "Aditya Verma",
+   "email": "aditya.v@example.com",
+   "phone": "+91 97654 32109",
+   "dateOfBirth": "2003-02-11",
+   "gender": "Male",
+   "avatarUrl": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&auto=format&fit=crop&q=80",
+   "address": "Sector 4, Clover Park, Viman Nagar",
+   "area": "Viman Nagar",
+   "city": "Pune",
+   "state": "Maharashtra",
+   "pinCode": "411014",
+   "country": "India",
+   "highestEducation": "B.Tech Information Technology",
+   "college": "MIT World Peace University",
+   "qualification": "Final Year Appearing",
+   "enrolledCourseId": "crs-1",
+   "enrolledBatchId": "bat-1",
+   "admissionDate": "2026-02-02",
+   "admissionStatus": "enrolled",
+   "parentName": "Rajesh Verma",
+   "parentPhone": "+91 97654 33333",
+   "status": "active",
+   "createdAt": "2026-02-02T10:30:00Z",
+   "updatedAt": "2026-02-22T16:00:00Z"
+  },
+  {
+   "id": "stu-4",
+   "studentId": "ITH-2026-004",
+   "fullName": "Sneha Kulkarni",
+   "email": "sneha.k@example.com",
+   "phone": "+91 98211 44556",
+   "dateOfBirth": "2002-11-04",
+   "gender": "Female",
+   "avatarUrl": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&auto=format&fit=crop&q=80",
+   "address": "Row House 4, Mayur Colony, Kothrud",
+   "area": "Kothrud",
+   "city": "Pune",
+   "state": "Maharashtra",
+   "pinCode": "411038",
+   "country": "India",
+   "highestEducation": "B.Des Graphic & Interaction Design",
+   "college": "MIT Institute of Design",
+   "qualification": "Graduated 2024",
+   "enrolledCourseId": "crs-3",
+   "enrolledBatchId": "bat-3",
+   "admissionDate": "2026-02-12",
+   "admissionStatus": "enrolled",
+   "parentName": "Prakash Kulkarni",
+   "parentPhone": "+91 98211 99887",
+   "status": "active",
+   "createdAt": "2026-02-12T14:00:00Z",
+   "updatedAt": "2026-02-12T14:00:00Z"
+  },
+  {
+   "id": "stu-5",
+   "studentId": "ITH-2026-005",
+   "fullName": "Vikram Jadhav",
+   "email": "vikram.jadhav@example.com",
+   "phone": "+91 98112 33445",
+   "dateOfBirth": "2000-08-19",
+   "gender": "Male",
+   "avatarUrl": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&auto=format&fit=crop&q=80",
+   "address": "Shahupuri 3rd Lane, Rajarampuri",
+   "area": "Rajarampuri",
+   "city": "Kolhapur",
+   "state": "Maharashtra",
+   "pinCode": "416008",
+   "country": "India",
+   "highestEducation": "B.Sc Computer Science",
+   "college": "Shivaji University Kolhapur",
+   "qualification": "Graduated 2023",
+   "enrolledCourseId": "crs-4",
+   "admissionDate": "2026-02-15",
+   "admissionStatus": "under_review",
+   "status": "active",
+   "createdAt": "2026-02-15T09:00:00Z",
+   "updatedAt": "2026-02-15T09:00:00Z"
+  }
+ ],
+ "enquiries": [
+  {
+   "id": "enq-1",
+   "name": "Siddharth Patil",
+   "email": "siddharth.p@gmail.com",
+   "phone": "+91 98231 99887",
+   "courseId": "crs-1",
+   "source": "Instagram Ad",
+   "status": "interested",
+   "counsellorId": "stf-2",
+   "followUpDate": "2026-03-01",
+   "notes": "Working professional at Infosys looking for weekend batch or recorded lectures support.",
+   "createdAt": "2026-02-22T10:00:00Z",
+   "updatedAt": "2026-02-23T11:30:00Z"
+  },
+  {
+   "id": "enq-2",
+   "name": "Tanvi Chitnis",
+   "email": "tanvi.c@outlook.com",
+   "phone": "+91 98232 88776",
+   "courseId": "crs-2",
+   "source": "Google Search",
+   "status": "follow_up",
+   "counsellorId": "stf-2",
+   "followUpDate": "2026-03-02",
+   "notes": "Attended free orientation demo lecture. Requested fee installment breakdown and syllabus PDF.",
+   "createdAt": "2026-02-24T14:15:00Z",
+   "updatedAt": "2026-02-25T09:45:00Z"
+  },
+  {
+   "id": "enq-3",
+   "name": "Kavita Shinde",
+   "email": "kavita.s@gmail.com",
+   "phone": "+91 98233 77665",
+   "courseId": "crs-3",
+   "source": "Campus Walk-in",
+   "status": "new",
+   "counsellorId": "stf-2",
+   "followUpDate": "2026-03-03",
+   "notes": "Walked in with father. Very keen on UI/UX product design portfolio building.",
+   "createdAt": "2026-02-26T16:00:00Z",
+   "updatedAt": "2026-02-26T16:00:00Z"
+  },
+  {
+   "id": "enq-4",
+   "name": "Gaurav Kulkarni",
+   "email": "gaurav.k@yahoo.com",
+   "phone": "+91 98234 66554",
+   "courseId": "crs-1",
+   "source": "LinkedIn",
+   "status": "converted",
+   "counsellorId": "stf-2",
+   "convertedStudentId": "stu-1",
+   "notes": "Completed counselling session and paid registration deposit. Converted to Rohan Mehta admission.",
+   "createdAt": "2026-01-05T10:00:00Z",
+   "updatedAt": "2026-01-10T12:00:00Z"
+  },
+  {
+   "id": "enq-5",
+   "name": "Rahul Wagh",
+   "email": "rahul.w@gmail.com",
+   "phone": "+91 98235 55443",
+   "courseId": "crs-4",
+   "source": "Facebook Ad",
+   "status": "not_interested",
+   "counsellorId": "stf-2",
+   "notes": "Looking for 100% online self-paced course only with lower fee tier.",
+   "createdAt": "2026-02-10T11:00:00Z",
+   "updatedAt": "2026-02-12T15:00:00Z"
+  }
+ ],
+ "lessonProgress": [
+  {
+   "id": "lp-1",
+   "studentId": "stu-1",
+   "lessonId": "les-1",
+   "isCompleted": true,
+   "completedAt": "2026-01-16T12:00:00Z"
+  },
+  {
+   "id": "lp-2",
+   "studentId": "stu-1",
+   "lessonId": "les-2",
+   "isCompleted": true,
+   "completedAt": "2026-01-20T15:00:00Z"
+  }
+ ],
+ "documents": [
+  {
+   "id": "doc-1",
+   "studentId": "stu-1",
+   "title": "Aadhaar Card (Government ID)",
+   "documentType": "government_id",
+   "filePath": "/documents/rohan-mehta-aadhaar.pdf",
+   "status": "verified",
+   "verifiedAt": "2026-01-11T14:00:00Z",
+   "uploadedAt": "2026-01-10T10:15:00Z"
+  },
+  {
+   "id": "doc-2",
+   "studentId": "stu-1",
+   "title": "B.E. Computer Science Degree Certificate",
+   "documentType": "educational_certificate",
+   "filePath": "/documents/rohan-mehta-degree.pdf",
+   "status": "verified",
+   "verifiedAt": "2026-01-11T14:05:00Z",
+   "uploadedAt": "2026-01-10T10:20:00Z"
+  },
+  {
+   "id": "doc-3",
+   "studentId": "stu-1",
+   "title": "Passport Size Photograph",
+   "documentType": "passport_photo",
+   "filePath": "/documents/rohan-mehta-photo.jpg",
+   "status": "verified",
+   "verifiedAt": "2026-01-11T14:05:00Z",
+   "uploadedAt": "2026-01-10T10:10:00Z"
+  },
+  {
+   "id": "doc-4",
+   "studentId": "stu-1",
+   "title": "Full Stack Engineering Resume 2026",
+   "documentType": "resume",
+   "filePath": "/documents/rohan-mehta-resume.pdf",
+   "status": "verified",
+   "verifiedAt": "2026-02-14T11:00:00Z",
+   "uploadedAt": "2026-02-14T09:30:00Z"
+  }
+ ],
+ "attendance": [
+  {
+   "id": "att-1",
+   "batchId": "bat-1",
+   "studentId": "stu-1",
+   "date": "2026-02-23",
+   "status": "present"
+  },
+  {
+   "id": "att-2",
+   "batchId": "bat-1",
+   "studentId": "stu-1",
+   "date": "2026-02-24",
+   "status": "present"
+  },
+  {
+   "id": "att-3",
+   "batchId": "bat-1",
+   "studentId": "stu-1",
+   "date": "2026-02-25",
+   "status": "present"
+  },
+  {
+   "id": "att-4",
+   "batchId": "bat-1",
+   "studentId": "stu-1",
+   "date": "2026-02-26",
+   "status": "late",
+   "remarks": "Joined 10 mins late due to traffic"
+  },
+  {
+   "id": "att-5",
+   "batchId": "bat-1",
+   "studentId": "stu-1",
+   "date": "2026-02-27",
+   "status": "present"
+  },
+  {
+   "id": "att-6",
+   "batchId": "bat-1",
+   "studentId": "stu-3",
+   "date": "2026-02-23",
+   "status": "present"
+  },
+  {
+   "id": "att-7",
+   "batchId": "bat-1",
+   "studentId": "stu-3",
+   "date": "2026-02-24",
+   "status": "absent",
+   "remarks": "Sick leave informed via email"
+  },
+  {
+   "id": "att-8",
+   "batchId": "bat-1",
+   "studentId": "stu-3",
+   "date": "2026-02-25",
+   "status": "present"
+  },
+  {
+   "id": "att-9",
+   "batchId": "bat-1",
+   "studentId": "stu-3",
+   "date": "2026-02-26",
+   "status": "present"
+  },
+  {
+   "id": "att-10",
+   "batchId": "bat-1",
+   "studentId": "stu-3",
+   "date": "2026-02-27",
+   "status": "present"
+  }
+ ],
+ "assignments": [
+  {
+   "id": "asg-1",
+   "courseId": "crs-1",
+   "batchId": "bat-1",
+   "title": "Project 1: Modern Type-Safe State Machine & REST Client",
+   "description": "Implement a comprehensive React TypeScript application that models an asynchronous workflow with custom hooks, Zod schema validation, and abortable fetch operations.",
+   "totalMarks": 100,
+   "assignedDate": "2026-02-10",
+   "dueDate": "2026-02-24",
+   "attachmentUrl": "https://infinitytechnohub.com/assignments/project-1-specification.pdf",
+   "createdBy": "Prof. Sameer Joshi",
+   "createdAt": "2026-02-10T10:00:00Z"
+  },
+  {
+   "id": "asg-2",
+   "courseId": "crs-1",
+   "batchId": "bat-1",
+   "title": "Project 2: Relational Supabase Schema & Realtime Chat Engine",
+   "description": "Architect PostgreSQL tables with Row Level Security policies, foreign keys, triggers, and Supabase realtime subscriptions.",
+   "totalMarks": 100,
+   "assignedDate": "2026-02-25",
+   "dueDate": "2026-03-12",
+   "createdBy": "Prof. Sameer Joshi",
+   "createdAt": "2026-02-25T11:00:00Z"
+  },
+  {
+   "id": "asg-3",
+   "courseId": "crs-2",
+   "batchId": "bat-2",
+   "title": "Performance Marketing Campaign & ROAS Optimization Audit",
+   "description": "Audit a real client e-commerce Google Ads & Meta Pixel funnel and present a data-driven 90-day growth strategy.",
+   "totalMarks": 50,
+   "assignedDate": "2026-02-15",
+   "dueDate": "2026-03-01",
+   "createdBy": "Priya Sharma",
+   "createdAt": "2026-02-15T09:00:00Z"
+  }
+ ],
+ "submissions": [
+  {
+   "id": "sub-1",
+   "assignmentId": "asg-1",
+   "studentId": "stu-1",
+   "fileUrl": "https://github.com/rohanmehta-dev/infinity-state-machine",
+   "fileName": "rohan-mehta-project-1-v2.zip",
+   "submissionText": "Completed all core requirements, included automated Vitest suites and 98% test coverage.",
+   "status": "evaluated",
+   "marksObtained": 94,
+   "feedback": "Superb architecture! Clean separation of concerns in custom hooks. Great error boundary implementation.",
+   "evaluatedBy": "Prof. Sameer Joshi",
+   "evaluatedAt": "2026-02-26T16:30:00Z",
+   "submittedAt": "2026-02-23T20:15:00Z"
+  },
+  {
+   "id": "sub-2",
+   "assignmentId": "asg-1",
+   "studentId": "stu-3",
+   "fileUrl": "https://github.com/aditya-verma/project1-fsw",
+   "fileName": "aditya-verma-asg1.zip",
+   "submissionText": "Implemented state machine and basic tests.",
+   "status": "under_review",
+   "submittedAt": "2026-02-24T18:00:00Z"
+  }
+ ],
+ "examinations": [
+  {
+   "id": "exm-1",
+   "courseId": "crs-1",
+   "batchId": "bat-1",
+   "title": "Mid-Term Assessment: TypeScript, React & Async Architecture",
+   "examDate": "2026-02-20",
+   "startTime": "10:00 AM",
+   "durationMinutes": 90,
+   "totalMarks": 100,
+   "passingMarks": 40,
+   "instructions": "Multiple choice questions on TypeScript generics and live coding debug scenario.",
+   "isPublished": true
+  },
+  {
+   "id": "exm-2",
+   "courseId": "crs-1",
+   "batchId": "bat-1",
+   "title": "Final Capstone Project Defense & Architecture Review",
+   "examDate": "2026-07-10",
+   "startTime": "09:30 AM",
+   "durationMinutes": 180,
+   "totalMarks": 200,
+   "passingMarks": 100,
+   "instructions": "Live project demo before external industry jury and technical viva.",
+   "isPublished": false
+  },
+  {
+   "id": "exm-3",
+   "courseId": "crs-2",
+   "batchId": "bat-2",
+   "title": "Google Ads & Meta Certification Practical Evaluation",
+   "examDate": "2026-03-20",
+   "startTime": "11:00 AM",
+   "durationMinutes": 60,
+   "totalMarks": 100,
+   "passingMarks": 50,
+   "instructions": "Live campaign configuration and conversion tracking audit test.",
+   "isPublished": true
+  }
+ ],
+ "examResults": [
+  {
+   "id": "res-1",
+   "examinationId": "exm-1",
+   "studentId": "stu-1",
+   "marksObtained": 92,
+   "percentage": 92,
+   "isPassed": true,
+   "remarks": "Grade A+ (Distinction). Outstanding understanding of React internal reconciler and TypeScript generics."
+  },
+  {
+   "id": "res-2",
+   "examinationId": "exm-1",
+   "studentId": "stu-3",
+   "marksObtained": 78,
+   "percentage": 78,
+   "isPassed": true,
+   "remarks": "Grade B+. Good overall performance; refine memory leak prevention in useEffect."
+  }
+ ],
+ "invoices": [
+  {
+   "id": "inv-1",
+   "invoiceNumber": "ITH-INV-2026-001",
+   "studentId": "stu-1",
+   "courseId": "crs-1",
+   "title": "Full Stack Web & AI Application Development - Tuition & Lab Fees",
+   "subtotalAmount": 65000,
+   "discountAmount": 5000,
+   "taxAmount": 0,
+   "totalAmount": 60000,
+   "paidAmount": 35000,
+   "balanceAmount": 25000,
+   "status": "partially_paid",
+   "dueDate": "2026-03-15",
+   "notes": "Early-bird discount of ₹5,000 applied. Balance ₹25,000 due before Module 3.",
+   "createdAt": "2026-01-10T10:00:00Z"
+  },
+  {
+   "id": "inv-2",
+   "invoiceNumber": "ITH-INV-2026-002",
+   "studentId": "stu-2",
+   "courseId": "crs-2",
+   "title": "Advanced Performance Digital Marketing - Full Program Fee",
+   "subtotalAmount": 45000,
+   "discountAmount": 0,
+   "taxAmount": 0,
+   "totalAmount": 45000,
+   "paidAmount": 45000,
+   "balanceAmount": 0,
+   "status": "paid",
+   "dueDate": "2026-01-30",
+   "notes": "Full one-shot payment settled via Net Banking.",
+   "createdAt": "2026-01-18T12:00:00Z"
+  },
+  {
+   "id": "inv-3",
+   "invoiceNumber": "ITH-INV-2026-003",
+   "studentId": "stu-3",
+   "courseId": "crs-1",
+   "title": "Full Stack Web Development - Installment 1",
+   "subtotalAmount": 65000,
+   "discountAmount": 0,
+   "taxAmount": 0,
+   "totalAmount": 65000,
+   "paidAmount": 20000,
+   "balanceAmount": 45000,
+   "status": "partially_paid",
+   "dueDate": "2026-03-05",
+   "notes": "3-installment payment agreement signed.",
+   "createdAt": "2026-02-02T11:00:00Z"
+  },
+  {
+   "id": "inv-4",
+   "invoiceNumber": "ITH-INV-2026-004",
+   "studentId": "stu-4",
+   "courseId": "crs-3",
+   "title": "UI/UX Product Design Specialization - Standard Tuition Fee",
+   "subtotalAmount": 38000,
+   "discountAmount": 2000,
+   "taxAmount": 0,
+   "totalAmount": 36000,
+   "paidAmount": 0,
+   "balanceAmount": 36000,
+   "status": "pending",
+   "dueDate": "2026-03-08",
+   "notes": "Invoice generated upon admission confirmation.",
+   "createdAt": "2026-02-12T14:30:00Z"
+  }
+ ],
+ "payments": [
+  {
+   "id": "pay-1",
+   "receiptNumber": "ITH-REC-2026-001",
+   "invoiceId": "inv-1",
+   "studentId": "stu-1",
+   "amount": 20000,
+   "paymentMethod": "upi",
+   "transactionReference": "UPI/ITH/20260110/9871628172",
+   "paymentDate": "2026-01-10",
+   "collectedBy": "Amit Kulkarni (Finance Head)",
+   "notes": "Admission token & 1st installment confirmation"
+  },
+  {
+   "id": "pay-2",
+   "receiptNumber": "ITH-REC-2026-002",
+   "invoiceId": "inv-1",
+   "studentId": "stu-1",
+   "amount": 15000,
+   "paymentMethod": "bank_transfer",
+   "transactionReference": "NEFT/HDFC/20260215/998127391",
+   "paymentDate": "2026-02-15",
+   "collectedBy": "Amit Kulkarni (Finance Head)",
+   "notes": "2nd installment received via NEFT transfer"
+  },
+  {
+   "id": "pay-3",
+   "receiptNumber": "ITH-REC-2026-003",
+   "invoiceId": "inv-2",
+   "studentId": "stu-2",
+   "amount": 45000,
+   "paymentMethod": "bank_transfer",
+   "transactionReference": "IMPS/ICICI/20260118/443192019",
+   "paymentDate": "2026-01-18",
+   "collectedBy": "Amit Kulkarni (Finance Head)",
+   "notes": "Full tuition fee payment cleared"
+  },
+  {
+   "id": "pay-4",
+   "receiptNumber": "ITH-REC-2026-004",
+   "invoiceId": "inv-3",
+   "studentId": "stu-3",
+   "amount": 20000,
+   "paymentMethod": "card",
+   "transactionReference": "POS/HDFC/AUTH-991283",
+   "paymentDate": "2026-02-02",
+   "collectedBy": "Amit Kulkarni (Finance Head)",
+   "notes": "Card payment at campus reception counter"
+  }
+ ],
+ "jobs": [
+  {
+   "id": "job-1",
+   "companyName": "Infinity Techno Hub (In-House Dev Team)",
+   "companyLogoUrl": "https://images.unsplash.com/photo-1549923746-c502d488b3ea?w=100&auto=format&fit=crop&q=80",
+   "jobTitle": "Associate Full-Stack Software Engineer",
+   "jobType": "Full-time",
+   "location": "Kolhapur / Pune (Hybrid)",
+   "salaryRange": "₹ 5,50,000 - ₹ 8,00,000 PA",
+   "eligibilityCriteria": "Minimum 75% in Assessments, React & TypeScript proficiency",
+   "jobDescription": "Join our Client Solutions Engineering division building modern client portals, SaaS products, and custom AI web integrations.",
+   "applicationDeadline": "2026-03-25",
+   "status": "open"
+  },
+  {
+   "id": "job-2",
+   "companyName": "Persistent Systems",
+   "companyLogoUrl": "https://images.unsplash.com/photo-1572021335469-31706a17aaef?w=100&auto=format&fit=crop&q=80",
+   "jobTitle": "Junior Frontend Developer (React / Next.js)",
+   "jobType": "Full-time",
+   "location": "Pune (Hinjawadi Phase 1)",
+   "salaryRange": "₹ 5,20,000 - ₹ 7,00,000 PA",
+   "eligibilityCriteria": "Graduates of 2024/2025 with strong JavaScript data structures knowledge",
+   "jobDescription": "Work on enterprise cloud SaaS applications, designing responsive web components and integrating RESTful APIs.",
+   "applicationDeadline": "2026-04-05",
+   "status": "open"
+  },
+  {
+   "id": "job-3",
+   "companyName": "Schlumberger Digital",
+   "companyLogoUrl": "https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=100&auto=format&fit=crop&q=80",
+   "jobTitle": "Digital Marketing & Growth Associate",
+   "jobType": "Full-time",
+   "location": "Pune (Viman Nagar)",
+   "salaryRange": "₹ 4,50,000 - ₹ 6,50,000 PA",
+   "eligibilityCriteria": "Certified in Google Ads & Meta Ads with hands-on ROAS campaign experience",
+   "jobDescription": "Execute multi-channel client growth funnels, manage Google Ads budgets, and optimize conversion rate funnels.",
+   "applicationDeadline": "2026-03-30",
+   "status": "open"
+  }
+ ],
+ "jobApplications": [
+  {
+   "id": "ja-1",
+   "jobId": "job-1",
+   "studentId": "stu-1",
+   "resumeUrl": "https://infinitytechnohub.com/resumes/rohan-mehta-fullstack-cv.pdf",
+   "status": "interview_scheduled",
+   "feedback": "Shortlisted by technical lead. Technical round scheduled with senior lead architect.",
+   "appliedAt": "2026-02-15T11:00:00Z"
+  },
+  {
+   "id": "ja-2",
+   "jobId": "job-2",
+   "studentId": "stu-3",
+   "resumeUrl": "https://infinitytechnohub.com/resumes/aditya-verma-cv.pdf",
+   "status": "shortlisted",
+   "feedback": "Profile reviewed and sent to client screening.",
+   "appliedAt": "2026-02-18T14:30:00Z"
+  }
+ ],
+ "interviews": [
+  {
+   "id": "int-1",
+   "jobApplicationId": "ja-1",
+   "interviewDate": "2026-03-05",
+   "interviewTime": "11:30 AM",
+   "mode": "Online",
+   "meetingLink": "https://meet.google.com/ith-rohan-tech",
+   "roundName": "Round 1: Technical Coding & Architecture",
+   "feedback": "Please be prepared to share your screen and walk through Project 1 state machine architecture.",
+   "result": "pending"
+  }
+ ],
+ "certificates": [
+  {
+   "id": "cert-1",
+   "certificateNumber": "ITH-CERT-2026-8812",
+   "studentId": "stu-1",
+   "courseId": "crs-1",
+   "issueDate": "2026-02-22",
+   "verificationCode": "VRF-ITH-9921827",
+   "grade": "A+ (Distinction)",
+   "status": "issued"
+  }
+ ],
+ "notifications": [
+  {
+   "id": "notif-1",
+   "title": "Upcoming Tech Interview Scheduled: Infinity In-House Engineering",
+   "message": "Your Round 1 Technical Coding & Architecture interview is scheduled for 05 March 2026 at 11:30 AM via Google Meet.",
+   "type": "placement",
+   "targetAudience": "individual",
+   "targetId": "stu-1",
+   "createdAt": "2026-02-26T10:00:00Z",
+   "isRead": false
+  },
+  {
+   "id": "notif-2",
+   "title": "Guest Masterclass: High-Scale React 19 & Next.js Architecture",
+   "message": "Join us this Saturday, March 1st at 11:00 AM with guest speaker Amitav Roy, Staff Architect at Atlassian.",
+   "type": "announcement",
+   "targetAudience": "all",
+   "createdAt": "2026-02-25T14:00:00Z",
+   "isRead": false
+  },
+  {
+   "id": "notif-3",
+   "title": "Fee Installment Reminder",
+   "message": "Friendly reminder: 3rd and final installment for Full Stack Web & AI course is due on 15 March 2026.",
+   "type": "fee",
+   "targetAudience": "individual",
+   "targetId": "stu-1",
+   "createdAt": "2026-02-24T09:00:00Z",
+   "isRead": true
+  },
+  {
+   "id": "notif-4",
+   "title": "New Assignment Published: Relational Supabase Schema",
+   "message": "Project 2 is now available under Course Assignments. Submission deadline is 12 March 2026.",
+   "type": "course",
+   "targetAudience": "batch",
+   "targetId": "bat-1",
+   "createdAt": "2026-02-25T11:00:00Z",
+   "isRead": true
+  }
+ ],
+ "activityLogs": [
+  {
+   "id": "log-1",
+   "userName": "Amit Kulkarni",
+   "userRole": "accounts",
+   "action": "Payment Recorded",
+   "entityType": "payment",
+   "entityId": "pay-2",
+   "details": {
+    "amount": 15000,
+    "student": "Rohan Mehta",
+    "receiptNumber": "ITH-REC-2026-002"
+   },
+   "createdAt": "2026-02-15T15:30:00Z"
+  },
+  {
+   "id": "log-2",
+   "userName": "Prof. Sameer Joshi",
+   "userRole": "faculty",
+   "action": "Assignment Evaluated",
+   "entityType": "submission",
+   "entityId": "sub-1",
+   "details": {
+    "assignment": "Project 1: Modern State Machine",
+    "student": "Rohan Mehta",
+    "score": 94
+   },
+   "createdAt": "2026-02-26T16:30:00Z"
+  },
+  {
+   "id": "log-3",
+   "userName": "Neha Saxena",
+   "userRole": "placement_officer",
+   "action": "Interview Scheduled",
+   "entityType": "interview",
+   "entityId": "int-1",
+   "details": {
+    "company": "Infinity Techno Hub",
+    "student": "Rohan Mehta",
+    "date": "2026-03-05"
+   },
+   "createdAt": "2026-02-26T10:00:00Z"
+  },
+  {
+   "id": "log-4",
+   "userName": "Priya Sharma",
+   "userRole": "counsellor",
+   "action": "New Lead Recorded",
+   "entityType": "enquiry",
+   "entityId": "enq-3",
+   "details": {
+    "leadName": "Kavita Shinde",
+    "course": "UI/UX Product Design",
+    "source": "Walk-in"
+   },
+   "createdAt": "2026-02-26T16:00:00Z"
+  }
+ ]
+}

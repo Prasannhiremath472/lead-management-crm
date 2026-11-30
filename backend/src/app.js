@@ -1,52 +1,49 @@
 const express = require('express');
-
 const cors = require('cors');
+const helmet = require('helmet');
 const compression = require('compression');
+const rateLimit = require('express-rate-limit');
+const config = require('./config');
+const routes = require('./routes');
+const { notFoundHandler, errorHandler } = require('./middleware/errorHandler');
 
-const cookieParser = require('cookie-parser');
-
-const coreAuthRouter = require('./routes/coreRoutes/coreAuth');
-const coreApiRouter = require('./routes/coreRoutes/coreApi');
-const coreDownloadRouter = require('./routes/coreRoutes/coreDownloadRouter');
-const corePublicRouter = require('./routes/coreRoutes/corePublicRouter');
-const adminAuth = require('./controllers/coreControllers/adminAuth');
-
-const errorHandlers = require('./handlers/errorHandlers');
-const erpApiRouter = require('./routes/appRoutes/appApi');
-
-const fileUpload = require('express-fileupload');
-// create our Express app
 const app = express();
 
+if (process.env.TRUST_PROXY) app.set('trust proxy', Number(process.env.TRUST_PROXY) || process.env.TRUST_PROXY);
+app.disable('x-powered-by');
+
+app.use(helmet());
 app.use(
   cors({
-    origin: true,
-    credentials: true,
+    origin(origin, cb) {
+      // Non-browser clients (curl, server-to-server) send no Origin header.
+      if (!origin || config.corsOrigins.includes(origin)) return cb(null, true);
+      return cb(null, false);
+    },
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
+    maxAge: 600,
+  })
+);
+app.use(compression());
+app.use(express.json({ limit: '1mb' }));
+
+app.use(
+  '/api',
+  rateLimit({
+    windowMs: 60 * 1000,
+    max: 600,
+    standardHeaders: true,
+    legacyHeaders: false,
+    handler: (req, res) =>
+      res.status(429).json({ success: false, message: 'Too many requests', errorCode: 'TOO_MANY_REQUESTS' }),
   })
 );
 
-app.use(cookieParser());
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+app.use('/api/v1', routes);
+app.get('/health', (req, res) => res.json({ success: true, status: 'ok' }));
 
-app.use(compression());
+app.use(notFoundHandler);
+app.use(errorHandler);
 
-// // default options
-// app.use(fileUpload());
-
-// Here our API Routes
-
-app.use('/api', coreAuthRouter);
-app.use('/api', adminAuth.isValidAuthToken, coreApiRouter);
-app.use('/api', adminAuth.isValidAuthToken, erpApiRouter);
-app.use('/download', coreDownloadRouter);
-app.use('/public', corePublicRouter);
-
-// If that above routes didnt work, we 404 them and forward to error handler
-app.use(errorHandlers.notFound);
-
-// production error handler
-app.use(errorHandlers.productionErrors);
-
-// done! we export it so we can start the site in start.js
 module.exports = app;

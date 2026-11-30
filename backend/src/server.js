@@ -1,31 +1,33 @@
-require('module-alias/register');
+const config = require('./config');
 
-// Make sure we are running node 7.6+
-const [major, minor] = process.versions.node.split('.').map(parseFloat);
-if (major < 20) {
-  console.log('Please upgrade your node.js version at least 20 or greater. 👌\n ');
-  process.exit();
-}
+config.assertValid();
 
-// import environmental variables from our variables.env file
-require('dotenv').config({ path: '.env' });
-require('dotenv').config({ path: '.env.local' });
+const pool = require('./db/pool');
+const app = require('./app');
 
-const pool = require('@/db/pool');
+async function main() {
+  await pool.query('SELECT 1');
+  console.log('MySQL connection established');
 
-pool
-  .query('SELECT 1')
-  .then(() => console.log('✅ MySQL connection established'))
-  .catch((error) => {
-    console.log(
-      `1. 🔥 Common Error caused issue → : check your .env file first and add your MySQL credentials`
-    );
-    console.error(`2. 🚫 Error → : ${error.message}`);
+  const server = app.listen(config.port, () => {
+    console.log(`API listening on port ${server.address().port} (${config.env})`);
   });
 
-// Start our app!
-const app = require('./app');
-app.set('port', process.env.PORT || 8888);
-const server = app.listen(app.get('port'), () => {
-  console.log(`Express running → On PORT : ${server.address().port}`);
+  const shutdown = (signal) => {
+    console.log(`${signal} received, shutting down`);
+    server.close(async () => {
+      await pool.end().catch(() => {});
+      process.exit(0);
+    });
+    setTimeout(() => process.exit(1), 10000).unref();
+  };
+  process.on('SIGTERM', () => shutdown('SIGTERM'));
+  process.on('SIGINT', () => shutdown('SIGINT'));
+}
+
+process.on('unhandledRejection', (err) => console.error('Unhandled rejection:', err));
+
+main().catch((err) => {
+  console.error('Failed to start:', err.message);
+  process.exit(1);
 });
