@@ -11,16 +11,30 @@ import {
   ExternalLink,
   CheckCircle,
 } from 'lucide-react';
+import { toast } from 'sonner';
 import { formatDate } from '../../lib/utils';
+import { demoPasswordFor } from '../../services/demoUsers';
 import { RoleSwitcher } from '../common/RoleSwitcher';
 import { QuickSearchModal } from '../common/QuickSearchModal';
 import { getNotifications, markNotificationAsRead } from '../../services/store';
 
 export const AdminNavbar: React.FC = () => {
-  const { user, logout } = useAuth();
+  const { user, logout, loginAs } = useAuth();
   const navigate = useNavigate();
   const [searchOpen, setSearchOpen] = useState(false);
   const [notifDropdownOpen, setNotifDropdownOpen] = useState(false);
+
+  // Role switcher / student preview sign in with demo accounts, which only exist in demo builds
+  // (production builds blank the demo passwords). Admin sessions cannot open /student/* directly.
+  const demoEnabled = !!demoPasswordFor('student') && !!demoPasswordFor('admin');
+  const openStudentView = async () => {
+    const res = await loginAs('student');
+    if (!res.success) {
+      toast.error(res.error || 'Unable to open the student portal');
+      return;
+    }
+    navigate('/student/dashboard');
+  };
 
   const notifications = getNotifications();
   const unreadCount = notifications.filter((n) => !n.isRead).length;
@@ -67,18 +81,23 @@ export const AdminNavbar: React.FC = () => {
             <span>{formatDate(new Date().toISOString(), 'EEEE, dd MMM yyyy')}</span>
           </div>
 
-          {/* Quick Role Switcher */}
-          <RoleSwitcher />
+          {demoEnabled && (
+            <>
+              {/* Quick Role Switcher */}
+              <RoleSwitcher />
 
-          {/* Switch to Student Portal View */}
-          <Link
-            to="/student/dashboard"
-            className="hidden sm:flex items-center space-x-1 text-xs font-medium text-primary bg-primary-subtle hover:bg-blue-100 px-2.5 py-1 rounded-md transition-colors"
-            title="Preview Student Portal"
-          >
-            <span>Student View</span>
-            <ExternalLink className="h-3 w-3" />
-          </Link>
+              {/* Switch to Student Portal View (signs in as the demo student) */}
+              <button
+                type="button"
+                onClick={openStudentView}
+                className="hidden sm:flex items-center space-x-1 text-xs font-medium text-primary bg-primary-subtle hover:bg-blue-100 px-2.5 py-1 rounded-md transition-colors"
+                title="Preview Student Portal"
+              >
+                <span>Student View</span>
+                <ExternalLink className="h-3 w-3" />
+              </button>
+            </>
+          )}
 
           {/* Notification Menu */}
           <div className="relative">
