@@ -32,6 +32,8 @@ const config = {
     resendApiKey: process.env.RESEND_API_KEY || process.env.RESEND_API,
     from: process.env.MAIL_FROM || process.env.APP_EMAIL || 'no-reply@example.com',
   },
+  // Organization whose courses are listed on, and whose enquiries are created by, the public website.
+  publicOrganizationId: process.env.PUBLIC_ORGANIZATION_ID || '',
   // POST /api/v1/system/reset-demo wipes and re-seeds the caller's organization.
   allowDemoReset: process.env.ALLOW_DEMO_RESET === 'true',
 };

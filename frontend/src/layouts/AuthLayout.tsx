@@ -2,6 +2,8 @@ import React from 'react';
 import { Outlet } from 'react-router-dom';
 import { Infinity as InfinityIcon } from 'lucide-react';
 
+const INSTITUTE = import.meta.env.VITE_INSTITUTE_NAME || 'Infinity Techno Hub';
+
 export const AuthLayout: React.FC = () => {
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
@@ -10,7 +12,7 @@ export const AuthLayout: React.FC = () => {
           <InfinityIcon className="h-7 w-7" />
         </div>
         <h2 className="mt-4 text-2xl font-bold tracking-tight text-text-primary">
-          Infinity Techno Hub
+          {INSTITUTE}
         </h2>
         <p className="mt-1 text-xs text-text-secondary">
           Student CRM, Training Management & Placement Suite

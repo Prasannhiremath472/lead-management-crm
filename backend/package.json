@@ -12,7 +12,8 @@
     "db:schema": "node src/db/migrate.js",
     "db:seed": "node src/seed/seed.js",
     "db:reset": "node src/db/migrate.js --drop && node src/seed/seed.js",
-    "test": "node --test test/"
+    "test": "node --test test/",
+    "org:create": "node src/db/createOrganization.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",

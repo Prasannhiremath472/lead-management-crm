@@ -212,3 +212,30 @@ test('attendance marking is idempotent per student/batch/date', async () => {
   assert.equal(rows[0].status, 'late');
   await pool.query("DELETE FROM attendance WHERE batch_id='bat-1' AND student_id='stu-1' AND date='2026-03-02'");
 });
+
+test('public website: course catalogue and enquiry form feed the CRM without a session', async () => {
+  config.publicOrganizationId = 'org-1';
+  const courses = await call('GET', '/public/courses');
+  assert.equal(courses.status, 200);
+  assert.ok(courses.json.data.length > 0);
+  // only marketing fields are exposed
+  assert.ok(!('feeAmount' in courses.json.data[0]) && !('organizationId' in courses.json.data[0]));
+
+  const phone = `+91 98${Date.now().toString().slice(-8)}`;
+  const body = { name: 'Website Visitor', phone, courseId: courses.json.data[0].id, message: 'Please call me' };
+  assert.equal((await call('POST', '/public/enquiries', { body })).status, 201);
+  assert.equal((await call('POST', '/public/enquiries', { body })).status, 201); // retry/double submit: stored once
+  const [rows] = await pool.query("SELECT organization_id, source, status FROM enquiries WHERE phone = ?", [phone]);
+  assert.equal(rows.length, 1);
+  assert.deepEqual({ ...rows[0] }, { organization_id: 'org-1', source: 'Website', status: 'new' });
+
+  // honeypot filled in -> accepted silently, nothing stored
+  const botPhone = `+91 97${Date.now().toString().slice(-8)}`;
+  assert.equal((await call('POST', '/public/enquiries', { body: { name: 'Bot Bot', phone: botPhone, website: 'http://spam' } })).status, 201);
+  const [botRows] = await pool.query('SELECT id FROM enquiries WHERE phone = ?', [botPhone]);
+  assert.equal(botRows.length, 0);
+
+  // organization cannot be chosen by the client; invalid input is rejected
+  assert.equal((await call('POST', '/public/enquiries', { body: { name: 'X', phone: 'abc' } })).status, 422);
+  await pool.query('DELETE FROM enquiries WHERE phone = ?', [phone]);
+});

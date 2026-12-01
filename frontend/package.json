@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "build:site": "tsc -b && vite build --mode site",
+    "build:crm": "tsc -b && vite build --mode crm"
   },
   "dependencies": {
     "@tanstack/react-table": "^8.21.2",

@@ -7,6 +7,7 @@ const { forbidden } = require('../utils/AppError');
 const auth = require('../services/auth');
 const billing = require('../services/billing');
 const flows = require('../services/flows');
+const publicSite = require('../services/public');
 const { registry } = require('../resources');
 
 const router = express.Router();
@@ -49,6 +50,21 @@ router.post(
     await auth.resetPassword(req.body);
     ok(res, null, 'Password updated');
   })
+);
+
+// Public website feed (no session). Rate limited; see services/public.js for what is exposed/accepted.
+router.get(
+  '/public/courses',
+  limiter(60 * 1000, 60, 'Too many requests, please try again later'),
+  asyncHandler(async (req, res) => {
+    res.set('Cache-Control', 'public, max-age=300');
+    ok(res, await publicSite.listCourses());
+  })
+);
+router.post(
+  '/public/enquiries',
+  limiter(60 * 60 * 1000, 10, 'Too many enquiries from this connection, please call us instead'),
+  asyncHandler(async (req, res) => ok(res, await publicSite.createEnquiry(req.body), 'Thank you, we will contact you shortly', 201))
 );
 
 // ---- everything below requires a valid session ---------------------------------------------------------

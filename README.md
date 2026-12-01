@@ -4,6 +4,7 @@ One React frontend (customer/student portal **and** administration UIs) backed b
 
 ```
 frontend/   React 18 + Vite + TypeScript + Tailwind
+  /, /courses, /about, /contact   public marketing website (src/site) - enquiry form creates CRM leads
   /student/*   student portal (customer UI)
   /admin/*     institute CRM admin area
   /console/*   EduFlow administration console (second admin UI, lazy-loaded)
@@ -49,12 +50,33 @@ Override with `SEED_ADMIN_PASSWORD` / `SEED_STUDENT_PASSWORD`. The seed refuses 
 The one-click demo buttons need `VITE_DEMO_PASSWORD` / `VITE_DEMO_STUDENT_PASSWORD` in the frontend `.env` (leave unset in production).
 One sign-in works across `/student`, `/admin` and `/console` (they share the session token).
 
+## Public website and domains
+
+One frontend project, two production builds (chosen at build time, so each bundle only contains its own half):
+
+| Domain | Build | Output | Contains |
+|--------|-------|--------|----------|
+| `digixpertsinstitute.com` | `npm run build:site` | `frontend/dist-site/` | public website only (indexable, sitemap) |
+| `crm.digixpertsinstitute.com` | `npm run build:crm` | `frontend/dist-crm/` | student portal + admin + console (`noindex`) |
+| API (e.g. `api.digixpertsinstitute.com`) | `npm start` in `backend/` | - | `/api/v1` shared by both |
+
+- Copy `frontend/.env.site.example` -> `.env.site` and `.env.crm.example` -> `.env.crm` before building. Both builds always blank out the demo sign-in passwords.
+- The website reads the course list from `GET /api/v1/public/courses` and posts enquiries to `POST /api/v1/public/enquiries`
+  (rate limited, honeypot, de-duplicated, stored as source `Website` / status `new`). They use `PUBLIC_ORGANIZATION_ID` from the backend `.env`.
+- Create the real organization and its first super admin (no demo data) with
+  `ORG_NAME=… ORG_PREFIX=… ADMIN_NAME=… ADMIN_EMAIL=… ADMIN_PASSWORD=… npm run org:create` (in `backend/`), then set `PUBLIC_ORGANIZATION_ID` to the id it prints.
+- Backend `CORS_ORIGINS` must list both frontend origins (`https://digixpertsinstitute.com,https://www.digixpertsinstitute.com,https://crm.digixpertsinstitute.com`)
+  and `PASSWORD_RESET_URL` must point to `https://crm.digixpertsinstitute.com/reset-password`.
+- `frontend/public/.htaccess` (copied into both builds) provides single-page-app routing and HTTPS redirect on Apache/LiteSpeed hosting.
+- Site copy and contact details come from `VITE_SITE_*` variables (`src/site/siteConfig.ts`); courses are managed in the CRM.
+
 ## API overview (`/api/v1`)
 
-Envelope: `{ success, message, data, pagination? }`, errors `{ success:false, message, errorCode, errors? }`. Bearer JWT on everything except `/auth/*` and `/health`.
+Envelope: `{ success, message, data, pagination? }`, errors `{ success:false, message, errorCode, errors? }`. Bearer JWT on everything except `/auth/*`, `/public/*` and `/health`.
 
 | Area | Endpoints |
 |------|-----------|
+| Public (no token) | `GET /public/courses`, `POST /public/enquiries` |
 | Auth | `POST /auth/login`, `/auth/forgot-password`, `/auth/reset-password`, `/auth/logout`, `/auth/change-password`; `GET /auth/me` |
 | Bootstrap | `GET /bootstrap` – everything the signed-in role may read, in one call |
 | CRUD (list supports `page,limit,search,sortBy,sortOrder` + filters) | `/students`, `/enquiries`, `/courses`, `/modules`, `/lessons`, `/batches`, `/assignments`, `/examinations`, `/jobs`, `/job-applications`, `/interviews`, `/documents`, `/notifications`, `/certificates` (read/revoke) |
